@@ -1,81 +1,269 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Main - Exam Platform</title>
-  <link rel="stylesheet" href="./css/main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - UMBB Exam Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/main.css">
 </head>
 <body>
+<script>
+    // Immediate route guard execution before loading DOM
+    const candidateId = localStorage.getItem('candidateId');
+    const userRole = localStorage.getItem('userRole');
+    if (!candidateId || userRole !== 'candidate') {
+        localStorage.clear();
+        window.location.href = 'index.html';
+    }
+</script>
+
 <header>
-  <img src="images/inim_logo.png" alt="Logo" class="logo">
-  <h1>UMBB - Online Exams platform</h1>
+    <div class="header-container">
+        <div class="brand">
+            <img src="images/inim_logo.png" alt="UMBB Logo" class="logo">
+            <div class="brand-text">
+                <h1>UMBB Portal</h1>
+                <p>Candidate Dashboard</p>
+            </div>
+        </div>
+        <button class="btn-logout" onclick="logout()">
+            <span>Logout</span>
+            <svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+    </div>
 </header>
 
-<div id="side">
-  <nav>
-    <a href="exam1.html">WAD Exam</a>
-    <a href="exam2.html">OOP Exam</a>
-    <a href="exam3.html">THL Exam</a>
-  </nav>
+<div class="dashboard-container">
+    <div class="main-layout">
+        <!-- Left Side: Exams Hub -->
+        <main class="exams-hub">
+            <section class="welcome-banner">
+                <div class="student-avatar" id="avatarInitials">JD</div>
+                <div class="welcome-text">
+                    <h2>Welcome back, <span id="studentGreeting">Student</span>!</h2>
+                    <p>Select an active examination module below to begin. Ensure a stable internet connection.</p>
+                </div>
+            </section>
 
-  <main>
-    <article>
-      <h2>Web Application Development (WAD)</h2>
-      <p>Instructions and rules for WAD exam.</p>
-      <a href="exam1.html">Start WAD Exam</a>
-    </article>
+            <div class="exam-grid">
+                <!-- WAD Card -->
+                <div class="exam-card" id="card-exam1">
+                    <div class="card-header">
+                        <span class="subject-tag tag-wad">WAD</span>
+                        <span class="status-badge" id="badge-exam1">Checking...</span>
+                    </div>
+                    <h3>Web Application Development</h3>
+                    <p class="exam-desc">Covers core elements of front-end development including HTML5 semantics, responsive CSS architectures, and vanilla JS scripting.</p>
+                    <div class="exam-meta">
+                        <span>⏱ 5 Minutes</span>
+                        <span>❓ 20 Questions</span>
+                    </div>
+                    <a href="exam1.html" class="btn-start" id="btn-exam1">Start Exam</a>
+                </div>
 
-    <article>
-      <h2>Object Oriented Programming (OOP)</h2>
-      <p>Instructions and rules for OOP exam.</p>
-      <a href="exam2.html">Start OOP Exam</a>
-    </article>
+                <!-- OOP Card -->
+                <div class="exam-card" id="card-exam2">
+                    <div class="card-header">
+                        <span class="subject-tag tag-oop">OOP</span>
+                        <span class="status-badge" id="badge-exam2">Checking...</span>
+                    </div>
+                    <h3>Object Oriented Programming</h3>
+                    <p class="exam-desc">Focuses on class structures, polymorphism, inheritance, encapsulation principles, and design patterns in typed languages.</p>
+                    <div class="exam-meta">
+                        <span>⏱ 10 Minutes</span>
+                        <span>❓ 20 Questions</span>
+                    </div>
+                    <a href="exam2.html" class="btn-start" id="btn-exam2">Start Exam</a>
+                </div>
 
-    <article>
-      <h2>Theory Language (THL)</h2>
-      <p>Instructions and rules for LTH exam.</p>
-      <a href="exam3.html">Start LTH Exam</a>
-    </article>
-  </main>
+                <!-- THL Card -->
+                <div class="exam-card" id="card-exam3">
+                    <div class="card-header">
+                        <span class="subject-tag tag-thl">THL</span>
+                        <span class="status-badge" id="badge-exam3">Checking...</span>
+                    </div>
+                    <h3>Theory of Languages</h3>
+                    <p class="exam-desc">Includes regular expressions, DFA/NFA conversions, Chomsky grammars hierarchy, automata theory, and compilation steps.</p>
+                    <div class="exam-meta">
+                        <span>⏱ 10 Minutes</span>
+                        <span>❓ 20 Questions</span>
+                    </div>
+                    <a href="exam3.html" class="btn-start" id="btn-exam3">Start Exam</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Side: Profile & Grades Widgets -->
+        <aside class="sidebar">
+            <section class="sidebar-card profile-details-card">
+                <h3>Student Profile</h3>
+                <div class="divider"></div>
+                <ul class="profile-info-list">
+                    <li>
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value" id="studentName">Loading...</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Email</span>
+                        <span class="info-value" id="studentEmail">Loading...</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Section</span>
+                        <span class="info-value" id="studentSection">Loading...</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Group</span>
+                        <span class="info-value" id="studentGroup">Loading...</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="sidebar-card grades-summary-card">
+                <h3>My Academic Grades</h3>
+                <div class="divider"></div>
+                <div class="grades-list" id="gradesList">
+                    <div class="grade-item-placeholder">Fetching grades...</div>
+                </div>
+            </section>
+        </aside>
+    </div>
 </div>
 
 <footer>
-  <ul class="student-info">
-    <li><strong>👤 Name:</strong> <span id="studentName"></span></li>
-    <li><strong>✉️ Email:</strong> <span id="studentEmail"></span></li>
-    <li><strong>👥 Group:</strong> <span id="studentGroup"></span></li>
-    <li><strong>🏫 Section:</strong> <span id="studentSection"></span></li>
-
-  </ul>
+    <div class="footer-container">
+        <p>&copy; 2026 Université M'hamed Bougara de Boumerdès (UMBB). All rights reserved.</p>
+    </div>
 </footer>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
+    function logout() {
+        localStorage.clear();
+        window.location.href = 'index.html';
+    }
 
-    document.getElementById('studentName').textContent =
-            localStorage.getItem('userName') || 'N/A';
-    document.getElementById('studentEmail').textContent =
-            localStorage.getItem('userEmail') || 'N/A';
-    document.getElementById('studentGroup').textContent =
-            localStorage.getItem('userGroup') || 'N/A';
-    document.getElementById('studentSection').textContent =
-            localStorage.getItem('userSection') || 'N/A';
+    document.addEventListener('DOMContentLoaded', () => {
+        const candidateId = localStorage.getItem('candidateId');
+        if (!candidateId) return;
 
-
-    const candidateId = localStorage.getItem('candidateId');
-    if (candidateId) {
-      fetch(`http://localhost:3000/candidate/${candidateId}`)
-              .then(res => res.json())
-              .then(data => {
-
+        // Fetch user profile data
+        fetch(`http://localhost:3000/candidate/${candidateId}`)
+            .then(res => {
+                if (!res.ok) throw new Error('Failed to fetch profile');
+                return res.json();
+            })
+            .then(data => {
                 document.getElementById('studentName').textContent = data.name || 'N/A';
                 document.getElementById('studentEmail').textContent = data.email || 'N/A';
                 document.getElementById('studentGroup').textContent = data.group_name || 'N/A';
                 document.getElementById('studentSection').textContent = data.section || 'N/A';
-              })
-              .catch(console.error);
+                
+                // Display greeting
+                const firstName = (data.name || '').split(' ')[0] || 'Student';
+                document.getElementById('studentGreeting').textContent = firstName;
+                
+                // Set avatar initials
+                const nameParts = (data.name || 'S P').split(' ');
+                const initials = nameParts.length > 1 
+                    ? (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase()
+                    : nameParts[0].substring(0, 2).toUpperCase();
+                document.getElementById('avatarInitials').textContent = initials;
+            })
+            .catch(err => {
+                console.error('Profile fetch error:', err);
+                // Fallback to localStorage values
+                const localName = localStorage.getItem('userName') || 'Student';
+                document.getElementById('studentName').textContent = localName;
+                document.getElementById('studentEmail').textContent = localStorage.getItem('userEmail') || 'N/A';
+                document.getElementById('studentGroup').textContent = localStorage.getItem('userGroup') || 'N/A';
+                document.getElementById('studentSection').textContent = localStorage.getItem('userSection') || 'N/A';
+                document.getElementById('studentGreeting').textContent = localName.split(' ')[0];
+            });
+
+        // Fetch grades to update card badges and sidebar results list
+        fetch(`http://localhost:3000/candidate/${candidateId}/grades`)
+            .then(res => {
+                if (!res.ok) throw new Error('Failed to fetch grades');
+                return res.json();
+            })
+            .then(grades => {
+                const gradesMap = {};
+                grades.forEach(g => {
+                    gradesMap[g.moduleId] = g.grade;
+                });
+
+                // Update individual exam cards
+                updateExamCard(1, gradesMap[1]);
+                updateExamCard(2, gradesMap[2]);
+                updateExamCard(3, gradesMap[3]);
+
+                // Render grades summary list in sidebar
+                const gradesList = document.getElementById('gradesList');
+                gradesList.innerHTML = '';
+
+                grades.forEach(g => {
+                    const item = document.createElement('div');
+                    item.className = 'grade-item';
+                    const hasGrade = g.grade !== null && g.grade !== undefined;
+                    const gradeVal = hasGrade ? g.grade : 0;
+                    const percent = (gradeVal / 20) * 100;
+                    
+                    // Determine grade status class
+                    let gradeClass = 'grade-score unsubmitted';
+                    let barColorClass = 'bar-unsubmitted';
+                    if (hasGrade) {
+                        if (gradeVal >= 10) {
+                            gradeClass = 'grade-score pass';
+                            barColorClass = 'bar-pass';
+                        } else {
+                            gradeClass = 'grade-score fail';
+                            barColorClass = 'bar-fail';
+                        }
+                    }
+
+                    item.innerHTML = `
+                        <div class="grade-item-header">
+                            <span class="module-title">${g.moduleTitle} Exam</span>
+                            <span class="${gradeClass}">${hasGrade ? `${gradeVal}/20` : 'Not Taken'}</span>
+                        </div>
+                        <div class="grade-bar-container">
+                            <div class="grade-bar ${barColorClass}" style="width: ${hasGrade ? percent : 0}%"></div>
+                        </div>
+                    `;
+                    gradesList.appendChild(item);
+                });
+            })
+            .catch(err => {
+                console.error('Grades fetch error:', err);
+                document.getElementById('gradesList').innerHTML = 
+                    '<div class="grade-item-error">Failed to load academic records</div>';
+            });
+    });
+
+    function updateExamCard(moduleId, grade) {
+        const badge = document.getElementById(`badge-exam${moduleId}`);
+        const button = document.getElementById(`btn-exam${moduleId}`);
+        const card = document.getElementById(`card-exam${moduleId}`);
+
+        if (grade !== null && grade !== undefined) {
+            badge.textContent = `Completed (${grade}/20)`;
+            badge.className = 'status-badge completed';
+            button.textContent = 'Completed';
+            button.removeAttribute('href');
+            button.className = 'btn-start disabled';
+            card.classList.add('completed-card');
+        } else {
+            badge.textContent = 'Available';
+            badge.className = 'status-badge available';
+            button.textContent = 'Start Exam';
+            button.setAttribute('href', `exam${moduleId}.html`);
+            button.className = 'btn-start';
+            card.classList.remove('completed-card');
+        }
     }
-  });
 </script>
 </body>
 </html>

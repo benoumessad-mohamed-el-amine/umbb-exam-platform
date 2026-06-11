@@ -1,0 +1,10 @@
+# Local runtime database files
+data/db/
+data/mysql.log
+
+# Dependency directories
+node_modules/
+
+# IDE files
+.idea/
+.vscode/

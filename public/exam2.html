@@ -2,338 +2,611 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>OOP Exam</title>
-    <link rel="stylesheet" href="/public/css/exams.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP Examination - UMBB</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/exams.css">
 </head>
 <body>
+<script>
+    // Route guard
+    const candidateId = localStorage.getItem('candidateId');
+    const userRole = localStorage.getItem('userRole');
+    if (!candidateId || userRole !== 'candidate') {
+        localStorage.clear();
+        window.location.href = 'index.html';
+    }
+</script>
 
 <header>
-    <img src="images/inim_logo.png" alt="Logo" class="logo">
-    <h1>UMBB - OOP Exam</h1>
+    <div class="header-container">
+        <div class="brand">
+            <img src="images/inim_logo.png" alt="UMBB Logo" class="logo">
+            <div class="brand-text">
+                <h1>Object Oriented Programming</h1>
+                <p>OOP Quiz Examination</p>
+            </div>
+        </div>
+        <button class="btn-exit-header" onclick="exitExam()">Exit Examination</button>
+    </div>
 </header>
 
-<div id="skelton">
+<div class="exam-layout-container">
+    <div class="skelton-grid">
+        <!-- Left Panel: Question Navigator Map -->
+        <aside class="nav-panel">
+            <h3>Question Map</h3>
+            <nav class="nav-grid">
+                <a href="#exercise1" class="nav-bubble" id="nav-q1">1</a>
+                <a href="#exercise2" class="nav-bubble" id="nav-q2">2</a>
+                <a href="#exercise3" class="nav-bubble" id="nav-q3">3</a>
+                <a href="#exercise4" class="nav-bubble" id="nav-q4">4</a>
+                <a href="#exercise5" class="nav-bubble" id="nav-q5">5</a>
+                <a href="#exercise6" class="nav-bubble" id="nav-q6">6</a>
+                <a href="#exercise7" class="nav-bubble" id="nav-q7">7</a>
+                <a href="#exercise8" class="nav-bubble" id="nav-q8">8</a>
+                <a href="#exercise9" class="nav-bubble" id="nav-q9">9</a>
+                <a href="#exercise10" class="nav-bubble" id="nav-q10">10</a>
+                <a href="#exercise11" class="nav-bubble" id="nav-q11">11</a>
+                <a href="#exercise12" class="nav-bubble" id="nav-q12">12</a>
+                <a href="#exercise13" class="nav-bubble" id="nav-q13">13</a>
+                <a href="#exercise14" class="nav-bubble" id="nav-q14">14</a>
+                <a href="#exercise15" class="nav-bubble" id="nav-q15">15</a>
+                <a href="#exercise16" class="nav-bubble" id="nav-q16">16</a>
+                <a href="#exercise17" class="nav-bubble" id="nav-q17">17</a>
+                <a href="#exercise18" class="nav-bubble" id="nav-q18">18</a>
+                <a href="#exercise19" class="nav-bubble" id="nav-q19">19</a>
+                <a href="#exercise20" class="nav-bubble" id="nav-q20">20</a>
+            </nav>
+        </aside>
 
-    <!-- Navigation Section -->
-    <nav>
-        <a href="#exercise1" class="scroll-link">Exercise 1</a>
-        <a href="#exercise2" class="scroll-link">Exercise 2</a>
-        <a href="#exercise3" class="scroll-link">Exercise 3</a>
-        <a href="#exercise4" class="scroll-link">Exercise 4</a>
-        <a href="#exercise5" class="scroll-link">Exercise 5</a>
-        <a href="#exercise6" class="scroll-link">Exercise 6</a>
-        <a href="#exercise7" class="scroll-link">Exercise 7</a>
-        <a href="#exercise8" class="scroll-link">Exercise 8</a>
-        <a href="#exercise9" class="scroll-link">Exercise 9</a>
-        <a href="#exercise10" class="scroll-link">Exercise 10</a>
-        <a href="#exercise11" class="scroll-link">Exercise 11</a>
-        <a href="#exercise12" class="scroll-link">Exercise 12</a>
-        <a href="#exercise13" class="scroll-link">Exercise 13</a>
-        <a href="#exercise14" class="scroll-link">Exercise 14</a>
-        <a href="#exercise15" class="scroll-link">Exercise 15</a>
-        <a href="#exercise16" class="scroll-link">Exercise 16</a>
-        <a href="#exercise17" class="scroll-link">Exercise 17</a>
-        <a href="#exercise18" class="scroll-link">Exercise 18</a>
-        <a href="#exercise19" class="scroll-link">Exercise 19</a>
-        <a href="#exercise20" class="scroll-link">Exercise 20</a>
-
-    </nav>
-
-    <!-- Main Container -->
-    <div class="container">
-        <main>
-
-            <!-- Question Sections -->
-            <!-- EXERCISE 1 -->
-            <section id="exercise1">
-                <h2><b>Exercise 1</b></h2>
-                <article>
-                    <p><strong>1. What does OOP stand for?</strong></p>
-                    <label><input type="checkbox" name="q1" value="correct"> Object-Oriented Programming</label><br>
-                    <label><input type="checkbox" name="q1" value="wrong"> Operational Output Protocol</label><br>
-                    <label><input type="checkbox" name="q1" value="wrong"> Oriented Object Processing</label><br>
-                    <label><input type="checkbox" name="q1" value="wrong"> Online Object Program</label><br>
-                    <hr>
-                </article>
+        <!-- Center Column: Questions -->
+        <main class="questions-column">
+            <!-- Question 1 -->
+            <section id="exercise1" class="question-section">
+                <h2>Exercise 1</h2>
+                <div class="question-text">1. What does OOP stand for?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="correct" onchange="markAnswered(1)">
+                        <span>Object-Oriented Programming</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="wrong" onchange="markAnswered(1)">
+                        <span>Operational Output Protocol</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="wrong" onchange="markAnswered(1)">
+                        <span>Oriented Object Processing</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="wrong" onchange="markAnswered(1)">
+                        <span>Online Object Program</span>
+                    </label>
+                </div>
             </section>
 
-            <!-- EXERCISE 2 -->
-            <section id="exercise2">
-                <h2><b>Exercise 2</b></h2>
-                <article>
-                    <p><strong>2. Which of the following is not a principle of OOP?</strong></p>
-                    <label><input type="checkbox" name="q2" value="wrong"> Encapsulation</label><br>
-                    <label><input type="checkbox" name="q2" value="wrong"> Inheritance</label><br>
-                    <label><input type="checkbox" name="q2" value="wrong"> Polymorphism</label><br>
-                    <label><input type="checkbox" name="q2" value="correct"> Compilation</label><br>
-                    <hr>
-                </article>
+            <!-- Question 2 -->
+            <section id="exercise2" class="question-section">
+                <h2>Exercise 2</h2>
+                <div class="question-text">2. Which of the following is not a principle of OOP?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="wrong" onchange="markAnswered(2)">
+                        <span>Encapsulation</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="wrong" onchange="markAnswered(2)">
+                        <span>Inheritance</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="wrong" onchange="markAnswered(2)">
+                        <span>Polymorphism</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="correct" onchange="markAnswered(2)">
+                        <span>Compilation</span>
+                    </label>
+                </div>
             </section>
 
-            <!-- EXERCISE 3 -->
-            <section id="exercise3">
-                <h2><b>Exercise 3</b></h2>
-                <article>
-                    <p><strong>3. What is a class in OOP?</strong></p>
-                    <label><input type="checkbox" name="q3" value="correct"> A blueprint for creating objects</label><br>
-                    <label><input type="checkbox" name="q3" value="wrong"> A type of database</label><br>
-                    <label><input type="checkbox" name="q3" value="wrong"> A data type</label><br>
-                    <label><input type="checkbox" name="q3" value="wrong"> A function definition</label><br>
-                    <hr>
-                </article>
+            <!-- Question 3 -->
+            <section id="exercise3" class="question-section">
+                <h2>Exercise 3</h2>
+                <div class="question-text">3. What is a class in OOP?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="correct" onchange="markAnswered(3)">
+                        <span>A blueprint for creating objects</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="wrong" onchange="markAnswered(3)">
+                        <span>A type of database</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="wrong" onchange="markAnswered(3)">
+                        <span>A data type</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="wrong" onchange="markAnswered(3)">
+                        <span>A function definition</span>
+                    </label>
+                </div>
             </section>
 
-            <!-- EXERCISE 4 -->
-            <section id="exercise4">
-                <h2><b>Exercise 4</b></h2>
-                <article>
-                    <p><strong>4. Which of these best defines encapsulation?</strong></p>
-                    <label><input type="checkbox" name="q4" value="correct"> Binding data and methods into a single unit</label><br>
-                    <label><input type="checkbox" name="q4" value="wrong"> Reusing code across classes</label><br>
-                    <label><input type="checkbox" name="q4" value="wrong"> Hiding implementation details from users</label><br>
-                    <label><input type="checkbox" name="q4" value="wrong"> Creating object instances</label><br>
-                    <hr>
-                </article>
+            <!-- Question 4 -->
+            <section id="exercise4" class="question-section">
+                <h2>Exercise 4</h2>
+                <div class="question-text">4. Which of these best defines encapsulation?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="correct" onchange="markAnswered(4)">
+                        <span>Binding data and methods into a single unit</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="wrong" onchange="markAnswered(4)">
+                        <span>Reusing code across classes</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="wrong" onchange="markAnswered(4)">
+                        <span>Hiding implementation details from users</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="wrong" onchange="markAnswered(4)">
+                        <span>Creating object instances</span>
+                    </label>
+                </div>
             </section>
 
-            <!-- EXERCISE 5 -->
-            <section id="exercise5">
-                <h2><b>Exercise 5</b></h2>
-                <article>
-                    <p><strong>5. What is the process by which one class inherits properties from another?</strong></p>
-                    <label><input type="checkbox" name="q5" value="correct"> Inheritance</label><br>
-                    <label><input type="checkbox" name="q5" value="wrong"> Encapsulation</label><br>
-                    <label><input type="checkbox" name="q5" value="wrong"> Abstraction</label><br>
-                    <label><input type="checkbox" name="q5" value="wrong"> Compilation</label><br>
-                    <hr>
-                </article>
+            <!-- Question 5 -->
+            <section id="exercise5" class="question-section">
+                <h2>Exercise 5</h2>
+                <div class="question-text">5. What is the process by which one class inherits properties from another?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="correct" onchange="markAnswered(5)">
+                        <span>Inheritance</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="wrong" onchange="markAnswered(5)">
+                        <span>Encapsulation</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="wrong" onchange="markAnswered(5)">
+                        <span>Abstraction</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q5" value="wrong" onchange="markAnswered(5)">
+                        <span>Compilation</span>
+                    </label>
+                </div>
             </section>
 
-            <!-- EXERCISE 6 -->
-            <section id="exercise6">
-                <h2><b>Exercise 6</b></h2>
-                <article>
-                    <p><strong>6. What keyword is used to create a class in most OOP languages?</strong></p>
-                    <label><input type="checkbox" name="q6" value="correct"> class</label><br>
-                    <label><input type="checkbox" name="q6" value="wrong"> def</label><br>
-                    <label><input type="checkbox" name="q6" value="wrong"> function</label><br>
-                    <label><input type="checkbox" name="q6" value="wrong"> struct</label><br>
-                    <hr>
-                </article>
+            <!-- Question 6 -->
+            <section id="exercise6" class="question-section">
+                <h2>Exercise 6</h2>
+                <div class="question-text">6. What keyword is used to create a class in most OOP languages?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="correct" onchange="markAnswered(6)">
+                        <span>class</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="wrong" onchange="markAnswered(6)">
+                        <span>def</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="wrong" onchange="markAnswered(6)">
+                        <span>function</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q6" value="wrong" onchange="markAnswered(6)">
+                        <span>struct</span>
+                    </label>
+                </div>
             </section>
 
-            <!-- EXERCISE 7 -->
-            <section id="exercise7">
-                <h2><b>Exercise 7</b></h2>
-                <article>
-                    <p><strong>7. What is an object in OOP?</strong></p>
-                    <label><input type="checkbox" name="q7" value="correct"> An instance of a class</label><br>
-                    <label><input type="checkbox" name="q7" value="wrong"> A data structure</label><br>
-                    <label><input type="checkbox" name="q7" value="wrong"> A type of variable</label><br>
-                    <label><input type="checkbox" name="q7" value="wrong"> A method container</label><br>
-                    <hr>
-                </article>
+            <!-- Question 7 -->
+            <section id="exercise7" class="question-section">
+                <h2>Exercise 7</h2>
+                <div class="question-text">7. What is an object in OOP?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="correct" onchange="markAnswered(7)">
+                        <span>An instance of a class</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="wrong" onchange="markAnswered(7)">
+                        <span>A data structure</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="wrong" onchange="markAnswered(7)">
+                        <span>A type of variable</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q7" value="wrong" onchange="markAnswered(7)">
+                        <span>A method container</span>
+                    </label>
+                </div>
             </section>
 
-            <!-- EXERCISE 8 -->
-            <section id="exercise8">
-                <h2><b>Exercise 8</b></h2>
-                <article>
-                    <p><strong>8. What is polymorphism in OOP?</strong></p>
-                    <label><input type="checkbox" name="q8" value="correct"> Ability to take many forms</label><br>
-                    <label><input type="checkbox" name="q8" value="wrong"> Reusing code</label><br>
-                    <label><input type="checkbox" name="q8" value="wrong"> Creating class objects</label><br>
-                    <label><input type="checkbox" name="q8" value="wrong"> Defining functions</label><br>
-                    <hr>
-                </article>
+            <!-- Question 8 -->
+            <section id="exercise8" class="question-section">
+                <h2>Exercise 8</h2>
+                <div class="question-text">8. What is polymorphism in OOP?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="correct" onchange="markAnswered(8)">
+                        <span>Ability to take many forms</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="wrong" onchange="markAnswered(8)">
+                        <span>Reusing code</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="wrong" onchange="markAnswered(8)">
+                        <span>Creating class objects</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q8" value="wrong" onchange="markAnswered(8)">
+                        <span>Defining functions</span>
+                    </label>
+                </div>
             </section>
 
-            <!-- EXERCISE 9 -->
-            <section id="exercise9">
-                <h2><b>Exercise 9</b></h2>
-                <article>
-                    <p><strong>9. What is abstraction in OOP?</strong></p>
-                    <label><input type="checkbox" name="q9" value="correct"> Hiding implementation details</label><br>
-                    <label><input type="checkbox" name="q9" value="wrong"> Showing all features of a class</label><br>
-                    <label><input type="checkbox" name="q9" value="wrong"> Creating new classes</label><br>
-                    <label><input type="checkbox" name="q9" value="wrong"> Writing comments in code</label><br>
-                    <hr>
-                </article>
+            <!-- Question 9 -->
+            <section id="exercise9" class="question-section">
+                <h2>Exercise 9</h2>
+                <div class="question-text">9. What is abstraction in OOP?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="correct" onchange="markAnswered(9)">
+                        <span>Hiding implementation details</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="wrong" onchange="markAnswered(9)">
+                        <span>Showing all features of a class</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="wrong" onchange="markAnswered(9)">
+                        <span>Creating new classes</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q9" value="wrong" onchange="markAnswered(9)">
+                        <span>Writing comments in code</span>
+                    </label>
+                </div>
             </section>
 
-            <!-- EXERCISE 10 -->
-            <section id="exercise10">
-                <h2><b>Exercise 10</b></h2>
-                <article>
-                    <p><strong>10. What is the purpose of a constructor in a class?</strong></p>
-                    <label><input type="checkbox" name="q10" value="correct"> To initialize objects</label><br>
-                    <label><input type="checkbox" name="q10" value="wrong"> To destroy objects</label><br>
-                    <label><input type="checkbox" name="q10" value="wrong"> To print data</label><br>
-                    <label><input type="checkbox" name="q10" value="wrong"> To inherit from another class</label><br>
-                    <hr>
-                </article>
+            <!-- Question 10 -->
+            <section id="exercise10" class="question-section">
+                <h2>Exercise 10</h2>
+                <div class="question-text">10. What is the purpose of a constructor in a class?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="correct" onchange="markAnswered(10)">
+                        <span>To initialize objects</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="wrong" onchange="markAnswered(10)">
+                        <span>To destroy objects</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="wrong" onchange="markAnswered(10)">
+                        <span>To print data</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q10" value="wrong" onchange="markAnswered(10)">
+                        <span>To inherit from another class</span>
+                    </label>
+                </div>
             </section>
-            <!-- EXERCISE 11 -->
-<section id="exercise11">
-    <h2><b>Exercise 11</b></h2>
-    <article>
-        <p><strong>11. Which of these is a benefit of using OOP?</strong></p>
-        <label><input type="checkbox" name="q11" value="correct"> Code reusability</label><br>
-        <label><input type="checkbox" name="q11" value="wrong"> Less memory usage</label><br>
-        <label><input type="checkbox" name="q11" value="wrong"> Faster compilation</label><br>
-        <label><input type="checkbox" name="q11" value="wrong"> Fewer classes</label><br>
-        <hr>
-    </article>
-</section>
 
-<!-- EXERCISE 12 -->
-<section id="exercise12">
-    <h2><b>Exercise 12</b></h2>
-    <article>
-        <p><strong>12. What do we call a function that belongs to a class?</strong></p>
-        <label><input type="checkbox" name="q12" value="correct"> Method</label><br>
-        <label><input type="checkbox" name="q12" value="wrong"> Attribute</label><br>
-        <label><input type="checkbox" name="q12" value="wrong"> Variable</label><br>
-        <label><input type="checkbox" name="q12" value="wrong"> Operator</label><br>
-        <hr>
-    </article>
-</section>
+            <!-- Question 11 -->
+            <section id="exercise11" class="question-section">
+                <h2>Exercise 11</h2>
+                <div class="question-text">11. Which of these is a benefit of using OOP?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q11" value="correct" onchange="markAnswered(11)">
+                        <span>Code reusability</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q11" value="wrong" onchange="markAnswered(11)">
+                        <span>Less memory usage</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q11" value="wrong" onchange="markAnswered(11)">
+                        <span>Faster compilation</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q11" value="wrong" onchange="markAnswered(11)">
+                        <span>Fewer classes</span>
+                    </label>
+                </div>
+            </section>
 
-<!-- EXERCISE 13 -->
-<section id="exercise13">
-    <h2><b>Exercise 13</b></h2>
-    <article>
-        <p><strong>13. What type of access modifier allows members to be accessed only within the same class?</strong></p>
-        <label><input type="checkbox" name="q13" value="correct"> Private</label><br>
-        <label><input type="checkbox" name="q13" value="wrong"> Public</label><br>
-        <label><input type="checkbox" name="q13" value="wrong"> Protected</label><br>
-        <label><input type="checkbox" name="q13" value="wrong"> Internal</label><br>
-        <hr>
-    </article>
-</section>
+            <!-- Question 12 -->
+            <section id="exercise12" class="question-section">
+                <h2>Exercise 12</h2>
+                <div class="question-text">12. What do we call a function that belongs to a class?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q12" value="correct" onchange="markAnswered(12)">
+                        <span>Method</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q12" value="wrong" onchange="markAnswered(12)">
+                        <span>Attribute</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q12" value="wrong" onchange="markAnswered(12)">
+                        <span>Variable</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q12" value="wrong" onchange="markAnswered(12)">
+                        <span>Operator</span>
+                    </label>
+                </div>
+            </section>
 
-<!-- EXERCISE 14 -->
-<section id="exercise14">
-    <h2><b>Exercise 14</b></h2>
-    <article>
-        <p><strong>14. What does the term "inheritance" allow us to do?</strong></p>
-        <label><input type="checkbox" name="q14" value="correct"> Use properties and methods of another class</label><br>
-        <label><input type="checkbox" name="q14" value="wrong"> Encrypt variables</label><br>
-        <label><input type="checkbox" name="q14" value="wrong"> Hide class names</label><br>
-        <label><input type="checkbox" name="q14" value="wrong"> Connect to databases</label><br>
-        <hr>
-    </article>
-</section>
+            <!-- Question 13 -->
+            <section id="exercise13" class="question-section">
+                <h2>Exercise 13</h2>
+                <div class="question-text">13. What type of access modifier allows members to be accessed only within the same class?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q13" value="correct" onchange="markAnswered(13)">
+                        <span>Private</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q13" value="wrong" onchange="markAnswered(13)">
+                        <span>Public</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q13" value="wrong" onchange="markAnswered(13)">
+                        <span>Protected</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q13" value="wrong" onchange="markAnswered(13)">
+                        <span>Internal</span>
+                    </label>
+                </div>
+            </section>
 
-<!-- EXERCISE 15 -->
-<section id="exercise15">
-    <h2><b>Exercise 15</b></h2>
-    <article>
-        <p><strong>15. What is dynamic polymorphism achieved through?</strong></p>
-        <label><input type="checkbox" name="q15" value="correct"> Method overriding</label><br>
-        <label><input type="checkbox" name="q15" value="wrong"> Method hiding</label><br>
-        <label><input type="checkbox" name="q15" value="wrong"> Variable renaming</label><br>
-        <label><input type="checkbox" name="q15" value="wrong"> Constructor chaining</label><br>
-        <hr>
-    </article>
-</section>
+            <!-- Question 14 -->
+            <section id="exercise14" class="question-section">
+                <h2>Exercise 14</h2>
+                <div class="question-text">14. What does the term "inheritance" allow us to do?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q14" value="correct" onchange="markAnswered(14)">
+                        <span>Use properties and methods of another class</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q14" value="wrong" onchange="markAnswered(14)">
+                        <span>Encrypt variables</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q14" value="wrong" onchange="markAnswered(14)">
+                        <span>Hide class names</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q14" value="wrong" onchange="markAnswered(14)">
+                        <span>Connect to databases</span>
+                    </label>
+                </div>
+            </section>
 
-<!-- EXERCISE 16 -->
-<section id="exercise16">
-    <h2><b>Exercise 16</b></h2>
-    <article>
-        <p><strong>16. Which keyword is used to inherit a class in many OOP languages?</strong></p>
-        <label><input type="checkbox" name="q16" value="correct"> extends</label><br>
-        <label><input type="checkbox" name="q16" value="wrong"> inherits</label><br>
-        <label><input type="checkbox" name="q16" value="wrong"> class</label><br>
-        <label><input type="checkbox" name="q16" value="wrong"> return</label><br>
-        <hr>
-    </article>
-</section>
+            <!-- Question 15 -->
+            <section id="exercise15" class="question-section">
+                <h2>Exercise 15</h2>
+                <div class="question-text">15. What is dynamic polymorphism achieved through?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q15" value="correct" onchange="markAnswered(15)">
+                        <span>Method overriding</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q15" value="wrong" onchange="markAnswered(15)">
+                        <span>Method hiding</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q15" value="wrong" onchange="markAnswered(15)">
+                        <span>Variable renaming</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q15" value="wrong" onchange="markAnswered(15)">
+                        <span>Constructor chaining</span>
+                    </label>
+                </div>
+            </section>
 
-<!-- EXERCISE 17 -->
-<section id="exercise17">
-    <h2><b>Exercise 17</b></h2>
-    <article>
-        <p><strong>17. What is the result of calling a method on an object?</strong></p>
-        <label><input type="checkbox" name="q17" value="correct"> The object performs an action</label><br>
-        <label><input type="checkbox" name="q17" value="wrong"> The object becomes inactive</label><br>
-        <label><input type="checkbox" name="q17" value="wrong"> A new object is created</label><br>
-        <label><input type="checkbox" name="q17" value="wrong"> The method is destroyed</label><br>
-        <hr>
-    </article>
-</section>
+            <!-- Question 16 -->
+            <section id="exercise16" class="question-section">
+                <h2>Exercise 16</h2>
+                <div class="question-text">16. Which keyword is used to inherit a class in many OOP languages?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q16" value="correct" onchange="markAnswered(16)">
+                        <span>extends</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q16" value="wrong" onchange="markAnswered(16)">
+                        <span>inherits</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q16" value="wrong" onchange="markAnswered(16)">
+                        <span>class</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q16" value="wrong" onchange="markAnswered(16)">
+                        <span>return</span>
+                    </label>
+                </div>
+            </section>
 
-<!-- EXERCISE 18 -->
-<section id="exercise18">
-    <h2><b>Exercise 18</b></h2>
-    <article>
-        <p><strong>18. What type of method is called automatically when an object is created?</strong></p>
-        <label><input type="checkbox" name="q18" value="correct"> Constructor</label><br>
-        <label><input type="checkbox" name="q18" value="wrong"> Destructor</label><br>
-        <label><input type="checkbox" name="q18" value="wrong"> Getter</label><br>
-        <label><input type="checkbox" name="q18" value="wrong"> Setter</label><br>
-        <hr>
-    </article>
-</section>
+            <!-- Question 17 -->
+            <section id="exercise17" class="question-section">
+                <h2>Exercise 17</h2>
+                <div class="question-text">17. What is the result of calling a method on an object?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q17" value="correct" onchange="markAnswered(17)">
+                        <span>The object performs an action</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q17" value="wrong" onchange="markAnswered(17)">
+                        <span>The object becomes inactive</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q17" value="wrong" onchange="markAnswered(17)">
+                        <span>A new object is created</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q17" value="wrong" onchange="markAnswered(17)">
+                        <span>The method is destroyed</span>
+                    </label>
+                </div>
+            </section>
 
-<!-- EXERCISE 19 -->
-<section id="exercise19">
-    <h2><b>Exercise 19</b></h2>
-    <article>
-        <p><strong>19. Which principle of OOP helps in hiding unnecessary details from the user?</strong></p>
-        <label><input type="checkbox" name="q19" value="correct"> Abstraction</label><br>
-        <label><input type="checkbox" name="q19" value="wrong"> Inheritance</label><br>
-        <label><input type="checkbox" name="q19" value="wrong"> Encapsulation</label><br>
-        <label><input type="checkbox" name="q19" value="wrong"> Polymorphism</label><br>
-        <hr>
-    </article>
-</section>
+            <!-- Question 18 -->
+            <section id="exercise18" class="question-section">
+                <h2>Exercise 18</h2>
+                <div class="question-text">18. What type of method is called automatically when an object is created?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q18" value="correct" onchange="markAnswered(18)">
+                        <span>Constructor</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q18" value="wrong" onchange="markAnswered(18)">
+                        <span>Destructor</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q18" value="wrong" onchange="markAnswered(18)">
+                        <span>Getter</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q18" value="wrong" onchange="markAnswered(18)">
+                        <span>Setter</span>
+                    </label>
+                </div>
+            </section>
 
-<!-- EXERCISE 20 -->
-<section id="exercise20">
-    <h2><b>Exercise 20</b></h2>
-    <article>
-        <p><strong>20. Which of the following best describes “composition” in OOP?</strong></p>
-        <label><input type="checkbox" name="q20" value="correct"> An object containing other objects</label><br>
-        <label><input type="checkbox" name="q20" value="wrong"> A class inheriting another class</label><br>
-        <label><input type="checkbox" name="q20" value="wrong"> Overriding a parent method</label><br>
-        <label><input type="checkbox" name="q20" value="wrong"> Creating abstract classes</label><br>
-        <hr>
-    </article>
-</section>
+            <!-- Question 19 -->
+            <section id="exercise19" class="question-section">
+                <h2>Exercise 19</h2>
+                <div class="question-text">19. Which principle of OOP helps in hiding unnecessary details from the user?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q19" value="correct" onchange="markAnswered(19)">
+                        <span>Abstraction</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q19" value="wrong" onchange="markAnswered(19)">
+                        <span>Inheritance</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q19" value="wrong" onchange="markAnswered(19)">
+                        <span>Encapsulation</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q19" value="wrong" onchange="markAnswered(19)">
+                        <span>Polymorphism</span>
+                    </label>
+                </div>
+            </section>
 
+            <!-- Question 20 -->
+            <section id="exercise20" class="question-section">
+                <h2>Exercise 20</h2>
+                <div class="question-text">20. Which of the following best describes “composition” in OOP?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q20" value="correct" onchange="markAnswered(20)">
+                        <span>An object containing other objects</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q20" value="wrong" onchange="markAnswered(20)">
+                        <span>A class inheriting another class</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q20" value="wrong" onchange="markAnswered(20)">
+                        <span>Overriding a parent method</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q20" value="wrong" onchange="markAnswered(20)">
+                        <span>Creating abstract classes</span>
+                    </label>
+                </div>
+            </section>
 
-            <!-- Buttons -->
-            <div class="buttonsSection">
-                <button onclick="submitExam(2)">Submit</button>
-                <button onclick="exitExam()">Exit</button>
+            <!-- Bottom Operations -->
+            <div class="bottom-actions">
+                <button class="btn-exit-exam" onclick="exitExam()">Exit &amp; Cancel</button>
+                <button class="btn-submit-exam" onclick="submitExam(2)">Submit Answers</button>
             </div>
-
         </main>
-    </div>
 
-    <!-- Aside Section -->
-    <div id="rightaside">
-        <aside>
-            <marquee behavior="scroll" direction="up" scrollamount="2">
-                <p>Do not refresh the page. Do not switch tabs. All answers are final once submitted.</p>
-            </marquee>
-        </aside>
-        <aside>
-            <p id="timer">00:10:00</p>
+        <!-- Right Pane: Timer & Instructions -->
+        <aside class="widget-panel">
+            <section class="widget-card timer-widget">
+                <div class="timer-label">Remaining Time</div>
+                <div id="timer">10:00</div>
+            </section>
+
+            <section class="widget-card rules-widget">
+                <h4>Guidelines</h4>
+                <ul class="rules-list">
+                    <li>Single-choice answers strictly enforced.</li>
+                    <li>Automatic submission when timer reaches zero.</li>
+                    <li>Switching tabs or reloading is monitored.</li>
+                    <li>Navigation panel allows fast jumps.</li>
+                </ul>
+            </section>
         </aside>
     </div>
-
 </div>
 
-<!-- Footer -->
 <footer>
-    <p id="score">score</p>
+    <div id="score">Ready to Submit</div>
 </footer>
 
-<!-- Script -->
 <script src="js/exam.js"></script>
+<script>
+    // Custom active bubble tracker on scroll
+    const sections = document.querySelectorAll('.question-section');
+    const bubbles = document.querySelectorAll('.nav-bubble');
 
+    window.addEventListener('scroll', () => {
+        let currentSectionId = '';
+        sections.forEach(sec => {
+            const top = sec.offsetTop;
+            const height = sec.offsetHeight;
+            if (window.scrollY >= (top - 150)) {
+                currentSectionId = sec.getAttribute('id');
+            }
+        });
+
+        bubbles.forEach(b => {
+            b.classList.remove('active');
+            if (b.getAttribute('href') === `#${currentSectionId}`) {
+                b.classList.add('active');
+            }
+        });
+    });
+
+    // Mark question bubble as answered
+    function markAnswered(index) {
+        const bubble = document.getElementById(`nav-q${index}`);
+        if (bubble) {
+            bubble.classList.add('answered');
+        }
+    }
+</script>
 </body>
 </html>

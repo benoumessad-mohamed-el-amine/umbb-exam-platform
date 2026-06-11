@@ -252,6 +252,62 @@ app.get('/admin/candidates/search', async (req, res) => {
         res.status(500).json({ error: 'Database error' });
     }
 });
+
+// Get candidate profile by ID (alias for /account/:id but for frontend convenience)
+app.get('/candidate/:id', async (req, res) => {
+    try {
+        const [rows] = await db.query(
+            'SELECT id, username, role, name, email, group_name, section FROM account WHERE id = ? LIMIT 1',
+            [req.params.id]
+        );
+
+        if (rows.length === 0) {
+            return res.status(404).json({ error: 'Candidate not found' });
+        }
+
+        res.json(rows[0]);
+    } catch (err) {
+        console.error('Database error:', err);
+        res.status(500).json({ error: 'Database error' });
+    }
+});
+
+// Check if a candidate already submitted a score for a module
+app.get('/candidate/:candidateId/module/:moduleId/check', async (req, res) => {
+    try {
+        const { candidateId, moduleId } = req.params;
+        const [rows] = await db.query(
+            'SELECT grade FROM account_module WHERE account_id = ? AND module_id = ? LIMIT 1',
+            [candidateId, moduleId]
+        );
+
+        if (rows.length > 0) {
+            return res.json({ alreadySubmitted: true, grade: rows[0].grade });
+        }
+        res.json({ alreadySubmitted: false });
+    } catch (err) {
+        console.error('Check exam status error:', err);
+        res.status(500).json({ error: 'Database error' });
+    }
+});
+
+// Get all exam grades for a candidate
+app.get('/candidate/:candidateId/grades', async (req, res) => {
+    try {
+        const { candidateId } = req.params;
+        const [rows] = await db.query(
+            `SELECT m.id AS moduleId, m.title AS moduleTitle, am.grade 
+             FROM module m
+             LEFT JOIN account_module am ON am.module_id = m.id AND am.account_id = ?`,
+            [candidateId]
+        );
+        res.json(rows);
+    } catch (err) {
+        console.error('Fetch candidate grades error:', err);
+        res.status(500).json({ error: 'Database error' });
+    }
+});
+
 // Start server
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

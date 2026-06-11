@@ -6,8 +6,9 @@ const EXAM_DURATION = 300; // 5 minutes in seconds
 document.addEventListener('DOMContentLoaded', () => {
     // Verify login status
     const candidateId = localStorage.getItem('candidateId');
-    if (!candidateId) {
-        alert('Please login first!');
+    const userRole = localStorage.getItem('userRole');
+    if (!candidateId || userRole !== 'candidate') {
+        alert('Access denied. Please log in first.');
         window.location.href = 'index.html';
         return;
     }
@@ -75,7 +76,7 @@ function setupQuestionNavigation() {
 
 // Disable all exam inputs
 function disableExamInputs() {
-    document.querySelectorAll('input[type="checkbox"]').forEach(input => {
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
         input.disabled = true;
     });
 }

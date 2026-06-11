@@ -1,76 +1,206 @@
-/* Reset some basic styles */
+/* Design System Variables */
+:root {
+    --primary: hsl(220, 85%, 57%);
+    --primary-hover: hsl(220, 85%, 48%);
+    --primary-light: hsla(220, 85%, 57%, 0.1);
+    --bg-gradient: linear-gradient(135deg, hsl(222, 47%, 11%) 0%, hsl(225, 39%, 18%) 100%);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: hsl(210, 40%, 98%);
+    --text-muted: hsl(215, 20%, 65%);
+    --danger: hsl(354, 70%, 54%);
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    --radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body, html {
+html, body {
     height: 100%;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-/* Background image */
-body {
-    background: url('../images/auth_blue.jpg') no-repeat center center fixed;
-    background-size: cover;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    overflow: hidden;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
-/* Header style */
-header {
+/* Background decoration */
+.background-decor {
     position: absolute;
-    top: 30px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, hsla(220, 80%, 50%, 0.15) 0%, rgba(0,0,0,0) 70%);
+    top: -100px;
+    left: -100px;
+    z-index: 0;
+    pointer-events: none;
+    animation: pulse 10s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Container */
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+}
+
+/* Brand logo & header */
+.brand {
     text-align: center;
-    color: white;
-    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    margin-bottom: 24px;
 }
 
-/* Form container */
-main {
-    background-color: rgba(255, 255, 255, 0.9);
-    padding: 30px 40px;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-    min-width: 300px;
+.brand-logo {
+    height: 64px;
+    width: auto;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
 }
 
-/* Form inputs */
-form input {
+.brand h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #ffffff, hsl(210, 40%, 80%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+/* Login card */
+.login-card {
     width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow);
+}
+
+.login-card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.login-instruction {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+/* Form Styling */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--card-border);
     border-radius: 8px;
+    padding: 14px 16px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
 }
 
-/* Submit button */
-form button {
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(15, 23, 42, 0.6);
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+/* Button */
+.btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
-    padding: 12px;
-    background-color: #0066cc;
+    padding: 14px;
+    background: var(--primary);
     color: white;
     border: none;
     border-radius: 8px;
-    font-size: 16px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: var(--transition);
+    margin-top: 8px;
 }
 
-form button:hover {
-    background-color: #004d99;
+.btn-submit:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.icon-arrow {
+    width: 18px;
+    height: 18px;
+    transition: var(--transition);
+}
+
+.btn-submit:hover .icon-arrow {
+    transform: translateX(4px);
 }
 
 /* Error message */
 #errorMsg {
-    color: red;
-    margin-top: 10px;
+    color: var(--danger);
+    font-size: 0.875rem;
+    margin-top: 16px;
     text-align: center;
-}
-h4{
-    position: center;
-    font-family: 'Raleway', 'Lato', Arial, sans-serif;
+    min-height: 20px;
+    font-weight: 500;
 }
